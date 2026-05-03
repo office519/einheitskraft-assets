@@ -1,0 +1,212 @@
+/* ═══════════════════════════════════════════════════════════════════════
+ * Einheitskraft Therapeuten-Portal — Custom-Code-CSS für /mein-portal
+ * Version: 3.10a
+ * Stand: 2026-05-02
+ *
+ * Wird via Wix Custom Code (Settings → Advanced → Custom Code) eingebunden:
+ *   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/office519/einheitskraft-assets@main/mein-portal-v3.10.css">
+ *
+ * Updates: einfach diesen File auf GitHub editieren — jsdelivr serviert
+ * neue Version nach <5 Min (oder via purge.jsdelivr.net sofort).
+ *
+ * CHANGELOG ggü. V3.9:
+ *   + Card-Layout-Fix Lernressourcen — vertical stack erzwingen
+ *     (Image oben full-width 16:9, Title + Description darunter)
+ *   + Section-Spacing-Cleanup — konsistente 64px / 96px Margin
+ *   + Lock-Pattern-CSS verfeinert (Lock-Pill-Visual + Hover)
+ *   + Footer-Annotation als data-class~="ek-section-footer"
+ *   + Affiliate-CTA-Annotation als data-class~="ek-section-affiliate-cta"
+ * ═══════════════════════════════════════════════════════════════════════ */
+
+body.ek-portal-page {
+  --ek-c1: #FFFFFF;
+  --ek-c5: #1C2820;
+  --ek-c6: #3D7A4B;
+  --ek-c7: #B8963A;
+  --ek-c10: #FDFAF4;
+  --ek-c11: #F4F0E8;
+  --ek-c12: #F2F7F2;
+  --ek-c13: #BBBDC8;
+  --ek-c15: #2E3A34;
+  --ek-c16: #4A5850;
+  --ek-c17: #7A8880;
+  --ek-gold-12: rgba(184,150,58,0.12);
+  --ek-gold-20: rgba(184,150,58,0.20);
+  --ek-hairline: rgba(46,58,52,0.10);
+  --ek-hairline-strong: rgba(46,58,52,0.16);
+  --ek-pad-section: 64px;
+  --ek-pad-section-large: 96px;
+  --ek-card-radius: 4px;
+  --ek-card-pad: 24px;
+}
+
+@media (min-width: 1001px) {
+  /* ───── Density-Caps (V4-Basis) ───── */
+  body.ek-portal-page section[data-testid="section-container"] {
+    min-height: auto !important;
+    margin-bottom: var(--ek-pad-section) !important;
+  }
+  body.ek-portal-page h1.font_0 {
+    font-size: 56px !important;
+    line-height: 1.1 !important;
+    font-weight: 300 !important;
+    letter-spacing: -0.005em !important;
+  }
+  body.ek-portal-page h2.font_2 {
+    font-size: 28px !important;
+    line-height: 1.25 !important;
+    font-weight: 400 !important;
+  }
+  body.ek-portal-page .wixui-repeater h2.font_2 {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    font-weight: 400 !important;
+  }
+  body.ek-portal-page section[data-testid="section-container"] [data-testid="richTextElement"] p {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+    color: var(--ek-c16) !important;
+  }
+  body.ek-portal-page .wixui-repeater [data-testid="richTextElement"] p {
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* ───── Section-Heading-System ───── */
+  body.ek-portal-page [data-class~="ek-section-heading"] h2.font_2 {
+    font-size: 40px !important;
+    line-height: 1.15 !important;
+    font-weight: 300 !important;
+    letter-spacing: -0.005em !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-heading"] [data-testid="richTextElement"]:has(h2.font_2)::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 1.5px;
+    background: var(--ek-c7);
+    margin-top: 16px;
+  }
+
+  /* ───── Hero-Premium ───── */
+  body.ek-portal-page [data-class~="ek-section-hero"] {
+    border-left: 3px solid var(--ek-c7) !important;
+    padding-left: 56px !important;
+    isolation: isolate !important;
+    margin-bottom: var(--ek-pad-section-large) !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-hero"] [data-testid="colorUnderlay"] {
+    background: var(--ek-c5) !important;
+    background-image:
+      radial-gradient(ellipse at top right, var(--ek-gold-12) 0%, transparent 60%),
+      radial-gradient(ellipse at bottom left, rgba(255,255,255,0.025) 0%, transparent 50%) !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-hero"] h1.font_0,
+  body.ek-portal-page [data-class~="ek-section-hero"] h1 {
+    color: var(--ek-c1) !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-hero"] [data-testid="richTextElement"] p {
+    color: rgba(255,255,255,0.78) !important;
+  }
+
+  /* ───── Footer-Spacing ───── */
+  body.ek-portal-page [data-class~="ek-section-footer"] {
+    margin-top: var(--ek-pad-section-large) !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* ───── Card-Hairline ───── */
+  body.ek-portal-page .wixui-repeater__item > .wixui-box:has(h2) {
+    border: 1px solid var(--ek-c13) !important;
+    border-radius: var(--ek-card-radius) !important;
+    background: var(--ek-c1) !important;
+    transition: border-color 0.2s ease, transform 0.2s ease !important;
+  }
+  body.ek-portal-page .wixui-repeater__item > .wixui-box:has(h2):hover {
+    border-color: var(--ek-c7) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  /* ───── Card-Layout-Fix Lernressourcen (vertical stack) ───── */
+  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: cover !important;
+    order: 1 !important;
+    margin: 0 !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item h2 {
+    order: 2 !important;
+    padding: var(--ek-card-pad) var(--ek-card-pad) 8px var(--ek-card-pad) !important;
+    margin: 0 !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item p {
+    order: 3 !important;
+    padding: 0 var(--ek-card-pad) var(--ek-card-pad) var(--ek-card-pad) !important;
+    margin: 0 !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item > .wixui-box {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item > .wixui-box > * {
+    flex-shrink: 0 !important;
+  }
+
+  /* ───── Lock-Pattern (lern/video/werkzeug) ───── */
+  body.ek-portal-page [data-class~="lern-card-locked"],
+  body.ek-portal-page [data-class~="video-card-locked"],
+  body.ek-portal-page [data-class~="werkzeug-card-locked"] {
+    opacity: 0.55 !important;
+    filter: grayscale(0.7) !important;
+    cursor: not-allowed !important;
+    transition: opacity 0.2s ease, filter 0.2s ease !important;
+    position: relative !important;
+  }
+  body.ek-portal-page [data-class~="lern-card-locked"]:hover,
+  body.ek-portal-page [data-class~="video-card-locked"]:hover,
+  body.ek-portal-page [data-class~="werkzeug-card-locked"]:hover {
+    opacity: 0.75 !important;
+    filter: grayscale(0.55) !important;
+  }
+  body.ek-portal-page [data-class~="lern-card-locked"] > .wixui-box:has(h2),
+  body.ek-portal-page [data-class~="video-card-locked"] > .wixui-box:has(h2),
+  body.ek-portal-page [data-class~="werkzeug-card-locked"] > .wixui-box:has(h2) {
+    border-color: var(--ek-hairline-strong) !important;
+    background: var(--ek-c11) !important;
+  }
+  body.ek-portal-page [data-class~="lern-card-locked"] > .wixui-box::before,
+  body.ek-portal-page [data-class~="video-card-locked"] > .wixui-box::before,
+  body.ek-portal-page [data-class~="werkzeug-card-locked"] > .wixui-box::before {
+    content: "🔒 Pro-Partner";
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    background: var(--ek-c5) !important;
+    color: var(--ek-gold-20) !important;
+    padding: 4px 10px !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    border-radius: 2px !important;
+    z-index: 10 !important;
+    pointer-events: none !important;
+  }
+}
