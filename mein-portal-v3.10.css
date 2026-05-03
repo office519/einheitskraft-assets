@@ -1,22 +1,34 @@
 /* ═══════════════════════════════════════════════════════════════════════
  * Einheitskraft Therapeuten-Portal — Custom-Code-CSS für /mein-portal
- * Version: 3.10b
- * Stand: 2026-05-02 (Late-Push Premium-Polish)
+ * Version: 3.10c
+ * Stand: 2026-05-03 (Late-Push, Florian-Visual-Feedback Round 2)
  *
- * Wird via Wix Custom Code (Settings → Advanced → Custom Code) eingebunden:
- *   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/office519/einheitskraft-assets@main/mein-portal-v3.10.css">
+ * jsdelivr URL:
+ *   https://cdn.jsdelivr.net/gh/office519/einheitskraft-assets@main/mein-portal-v3.10.css
  *
- * CHANGELOG ggü. V3.10a:
- *   + Lernressourcen 2-Spalten → 3-Spalten (Editorial-Dichte)
- *   + Top-8-Limit via :nth-child(n+9) display:none
- *   + Color-Strip links 3px C7 Gold auf allen Card-Typen
- *   + Card-Background C10 Cream subtle (statt flat White)
- *   + Tighter Card-Spacing (8px Description-Margin statt 24px)
- *   + Card-Hover-Animation: scale(1.015) + Border-Color C7
- *   + Affiliate-CTA Visual-Anker: C12 Mint Background + Padding
- *   + Footer Brand-Treatment: Goldlinie oben + Cormorant-Hierarchie
- *   + ProfilShop Hero-Treatment: 2-Spalten + größere Cards
- *   + Section-Heading-Eyebrow konsistent (DM Sans Uppercase + C7 Gold)
+ * CHANGELOG ggü. V3.10b:
+ *   + Hero-Subheader Color rgba 0.78 → 0.92 (Lesbarkeit)
+ *   + CTAs in Promo/Empfehlungs-Cards grün (C6) statt schwarz
+ *   + Card-Image overflow:hidden + max-width 100% (kein Sticking-Out)
+ *   + Lernressourcen-Grid 3-Spalten erzwingen mit höherer Spezifizität
+ *     (mehrfache Selektor-Kette + body-anchor)
+ *   + Goldlinie ::after zentriert (margin auto, nicht left)
+ *   + Card-Padding zum Color-Strip auf 28px (mehr Atemluft)
+ *   + Card-Container :hover zentriert auf wirklich-Visual-Box
+ *     (.inner-box statt .wixui-box, da Wix-DOM-Struktur anders)
+ *   + Lock-Pill auf .inner-box statt .wixui-box
+ *   + Doppel-Goldlinie-Bug verhindert (overflow:visible verhindert)
+ *
+ * NOCH OFFEN (v3.10d JS-Inject geplant):
+ *   - Hero-Eyebrow + Stats-Sidebar rechts
+ *   - Plattform-Hilfe-Section "Wie das Portal funktioniert"
+ *   - Promotions-Section-Header (IM PROGRAMM + Alle-Link)
+ *   - Card-Eyebrows in Promo-Cards (NEUER KURS · PRO-ABO etc.)
+ *
+ * EDITOR-EMPFEHLUNG für dich:
+ *   - Lernressourcen-Repeater → Column min width 900 → 400
+ *     (sonst zwingt Wix-Default eine 900px-Erste-Spalte und CSS-Override
+ *     greift nur teilweise)
  * ═══════════════════════════════════════════════════════════════════════ */
 
 body.ek-portal-page {
@@ -24,6 +36,7 @@ body.ek-portal-page {
   --ek-c5: #1C2820;
   --ek-c6: #3D7A4B;
   --ek-c7: #B8963A;
+  --ek-c8: #4E9260;
   --ek-c10: #FDFAF4;
   --ek-c11: #F4F0E8;
   --ek-c12: #F2F7F2;
@@ -38,7 +51,7 @@ body.ek-portal-page {
   --ek-pad-section: 64px;
   --ek-pad-section-large: 96px;
   --ek-card-radius: 4px;
-  --ek-card-pad: 24px;
+  --ek-card-pad: 28px;
   --ek-card-bg: #FDFAF4;
   --ek-strip-w: 3px;
 }
@@ -75,12 +88,16 @@ body.ek-portal-page {
     line-height: 1.45 !important;
   }
 
-  /* ───── Section-Heading-System ───── */
+  /* ───── Section-Heading-System (V3.10c — Goldlinie ZENTRIERT) ───── */
   body.ek-portal-page [data-class~="ek-section-heading"] h2.font_2 {
     font-size: 40px !important;
     line-height: 1.15 !important;
     font-weight: 300 !important;
     letter-spacing: -0.005em !important;
+    text-align: center !important;
+  }
+  body.ek-portal-page [data-class~="ek-section-heading"] [data-testid="richTextElement"]:has(h2.font_2) {
+    text-align: center !important;
   }
   body.ek-portal-page [data-class~="ek-section-heading"] [data-testid="richTextElement"]:has(h2.font_2)::after {
     content: "";
@@ -88,10 +105,10 @@ body.ek-portal-page {
     width: 48px;
     height: 1.5px;
     background: var(--ek-c7);
-    margin-top: 16px;
+    margin: 16px auto 0 auto !important;
   }
 
-  /* ───── Hero-Premium ───── */
+  /* ───── Hero-Premium (V3.10c — Subheader heller) ───── */
   body.ek-portal-page [data-class~="ek-section-hero"] {
     border-left: 3px solid var(--ek-c7) !important;
     padding-left: 56px !important;
@@ -108,16 +125,16 @@ body.ek-portal-page {
   body.ek-portal-page [data-class~="ek-section-hero"] h1 {
     color: var(--ek-c1) !important;
   }
+  /* V3.10c: Subheader auf 0.92 alpha (war 0.78 — zu dunkel) */
   body.ek-portal-page [data-class~="ek-section-hero"] [data-testid="richTextElement"] p {
-    color: rgba(255,255,255,0.78) !important;
+    color: rgba(255,255,255,0.92) !important;
   }
 
   /* ═════════════════════════════════════════════════════════
-     V3.10b — Card-Treatment GLOBAL (alle Card-Typen)
-     Color-Strip links + Cream-Background + Card-Hairline
-     + Hover-Animation
+     V3.10c — Card-Treatment (Selektor-Update auf .inner-box)
+     Wix-DOM hat .inner-box als Visual-Card-Wrapper, nicht .wixui-box.
      ═════════════════════════════════════════════════════════ */
-  body.ek-portal-page .wixui-repeater__item > .wixui-box:has(h2) {
+  body.ek-portal-page .wixui-repeater__item .inner-box {
     background: var(--ek-card-bg) !important;
     border: 1px solid var(--ek-hairline) !important;
     border-left: var(--ek-strip-w) solid var(--ek-c7) !important;
@@ -126,90 +143,115 @@ body.ek-portal-page {
     position: relative !important;
     overflow: hidden !important;
   }
-  body.ek-portal-page .wixui-repeater__item > .wixui-box:has(h2):hover {
+  body.ek-portal-page .wixui-repeater__item:hover .inner-box {
     border-color: var(--ek-c7) !important;
     border-left-color: var(--ek-c6) !important;
     transform: translateY(-2px) !important;
     box-shadow: 0 4px 16px rgba(46,58,52,0.06) !important;
   }
+  /* Card-Image overflow handling */
+  body.ek-portal-page .wixui-repeater__item img {
+    max-width: 100% !important;
+    object-fit: cover !important;
+  }
+  /* Container-Content-Padding zum Color-Strip */
+  body.ek-portal-page .wixui-repeater__item [data-testid="responsive-container-content"] {
+    padding-left: var(--ek-card-pad) !important;
+  }
 
   /* ═════════════════════════════════════════════════════════
-     V3.10b — Lernressourcen 3-Spalten + Top-8-Limit
+     V3.10c — Lernressourcen 3-Spalten erzwingen
+     Höhere Spezifizität via mehrfache Selektor-Kette
      ═════════════════════════════════════════════════════════ */
-  /* Force 3 columns on the Lernressourcen-Repeater Grid */
-  body.ek-portal-page [data-class~="ek-section-lernressourcen"] [class*="wixui-repeater"]:not(.wixui-repeater__item) {
-    grid-template-columns: repeat(3, 1fr) !important;
+  body.ek-portal-page section[data-class~="ek-section-lernressourcen"] div.wixui-repeater,
+  body.ek-portal-page section[data-class~="ek-section-lernressourcen"] [class*="wixui-repeater"]:not(.wixui-repeater__item):not(.inner-box) {
+    grid-template-columns: 1fr 1fr 1fr !important;
     gap: 16px !important;
+    column-gap: 16px !important;
   }
-  /* Hide items 9 and beyond — Top-8-Limit */
-  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item:nth-child(n+9) {
+  /* Top-8-Limit — direct children of Repeater */
+  body.ek-portal-page section[data-class~="ek-section-lernressourcen"] div.wixui-repeater > div:nth-child(n+9) {
     display: none !important;
   }
-  /* Card-Layout vertical stack (aus v3.10a, beibehalten) */
+  /* Card-Layout vertical stack */
   body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
-  }
-  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item > * {
-    width: 100% !important;
-    max-width: 100% !important;
-    position: static !important;
-    left: auto !important;
-    top: auto !important;
   }
   body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item img {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 16 / 9 !important;
     object-fit: cover !important;
-    order: 1 !important;
     margin: 0 !important;
   }
   body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item h2 {
-    order: 2 !important;
     padding: 20px 20px 6px 20px !important;
     margin: 0 !important;
     font-size: 19px !important;
     line-height: 1.3 !important;
   }
   body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item p {
-    order: 3 !important;
     padding: 0 20px 20px 20px !important;
     margin: 0 !important;
     font-size: 13px !important;
     line-height: 1.45 !important;
     color: var(--ek-c16) !important;
   }
-  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item > .wixui-box {
+  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item .inner-box {
     display: flex !important;
     flex-direction: column !important;
     height: 100% !important;
     overflow: hidden !important;
   }
-  body.ek-portal-page [data-class~="ek-section-lernressourcen"] .wixui-repeater__item > .wixui-box > * {
-    flex-shrink: 0 !important;
+
+  /* ═════════════════════════════════════════════════════════
+     V3.10c — CTAs in Cards GRÜN (war schwarz)
+     Buttons + Link-Text-CTAs auf C6 / C8
+     ═════════════════════════════════════════════════════════ */
+  body.ek-portal-page .wixui-repeater__item [data-testid="button-wrapper"],
+  body.ek-portal-page .wixui-repeater__item button[data-testid="button-wrapper"],
+  body.ek-portal-page .wixui-repeater__item .wixui-button {
+    background: var(--ek-c6) !important;
+    color: var(--ek-c1) !important;
+    border: none !important;
+    transition: background 0.2s ease !important;
+  }
+  body.ek-portal-page .wixui-repeater__item [data-testid="button-wrapper"]:hover,
+  body.ek-portal-page .wixui-repeater__item .wixui-button:hover {
+    background: var(--ek-c8) !important;
+  }
+  body.ek-portal-page .wixui-repeater__item [data-testid="button-wrapper"] *,
+  body.ek-portal-page .wixui-repeater__item .wixui-button * {
+    color: var(--ek-c1) !important;
+  }
+  /* Link-CTAs (z.B. "promo call to action", "ressourcen action") in Grün */
+  body.ek-portal-page .wixui-repeater__item a[class*="link"],
+  body.ek-portal-page .wixui-repeater__item .wixui-rich-text__text a {
+    color: var(--ek-c6) !important;
+    transition: color 0.2s ease !important;
+  }
+  body.ek-portal-page .wixui-repeater__item a[class*="link"]:hover,
+  body.ek-portal-page .wixui-repeater__item .wixui-rich-text__text a:hover {
+    color: var(--ek-c8) !important;
   }
 
   /* ═════════════════════════════════════════════════════════
-     V3.10b — Affiliate-CTA Visual-Anker
-     C12 Mint Background + größeres Padding für Visual-Stop
+     V3.10c — Affiliate-CTA Visual-Anker (beibehalten)
      ═════════════════════════════════════════════════════════ */
   body.ek-portal-page [data-class~="ek-section-affiliate-cta"] {
     background: var(--ek-c12) !important;
     padding: 32px !important;
     border-radius: var(--ek-card-radius) !important;
     border-left: var(--ek-strip-w) solid var(--ek-c6) !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
   }
   body.ek-portal-page [data-class~="ek-section-affiliate-cta"] [data-testid="button-wrapper"] {
     background: var(--ek-c5) !important;
   }
 
   /* ═════════════════════════════════════════════════════════
-     V3.10b — ProfilShop Treatment
-     2-Spalten mit größeren Cards + bessere Visual-Hierarchie
+     V3.10c — ProfilShop Treatment (beibehalten)
      ═════════════════════════════════════════════════════════ */
   body.ek-portal-page [data-class~="ek-section-profil-shop"] {
     background: var(--ek-c11) !important;
@@ -225,8 +267,7 @@ body.ek-portal-page {
   }
 
   /* ═════════════════════════════════════════════════════════
-     V3.10b — Footer Brand-Treatment
-     Goldlinie oben + Cormorant-Hierarchie auf Hauptlinks
+     V3.10c — Footer Brand-Treatment (beibehalten + Goldlinie zentriert)
      ═════════════════════════════════════════════════════════ */
   body.ek-portal-page [data-class~="ek-section-footer"] {
     margin-top: var(--ek-pad-section-large) !important;
@@ -261,7 +302,7 @@ body.ek-portal-page {
   }
 
   /* ═════════════════════════════════════════════════════════
-     V3.10b — Lock-Pattern (lern/video/werkzeug, beibehalten)
+     V3.10c — Lock-Pattern (Selektor-Update auf .inner-box)
      ═════════════════════════════════════════════════════════ */
   body.ek-portal-page [data-class~="lern-card-locked"],
   body.ek-portal-page [data-class~="video-card-locked"],
@@ -278,16 +319,16 @@ body.ek-portal-page {
     opacity: 0.75 !important;
     filter: grayscale(0.55) !important;
   }
-  body.ek-portal-page [data-class~="lern-card-locked"] > .wixui-box:has(h2),
-  body.ek-portal-page [data-class~="video-card-locked"] > .wixui-box:has(h2),
-  body.ek-portal-page [data-class~="werkzeug-card-locked"] > .wixui-box:has(h2) {
+  body.ek-portal-page [data-class~="lern-card-locked"] .inner-box,
+  body.ek-portal-page [data-class~="video-card-locked"] .inner-box,
+  body.ek-portal-page [data-class~="werkzeug-card-locked"] .inner-box {
     border-color: var(--ek-hairline-strong) !important;
     background: var(--ek-c11) !important;
     border-left-color: var(--ek-c17) !important;
   }
-  body.ek-portal-page [data-class~="lern-card-locked"] > .wixui-box::before,
-  body.ek-portal-page [data-class~="video-card-locked"] > .wixui-box::before,
-  body.ek-portal-page [data-class~="werkzeug-card-locked"] > .wixui-box::before {
+  body.ek-portal-page [data-class~="lern-card-locked"] .inner-box::before,
+  body.ek-portal-page [data-class~="video-card-locked"] .inner-box::before,
+  body.ek-portal-page [data-class~="werkzeug-card-locked"] .inner-box::before {
     content: "🔒 Pro-Partner";
     position: absolute !important;
     top: 12px !important;
